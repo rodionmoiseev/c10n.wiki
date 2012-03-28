@@ -6,7 +6,12 @@ With c10n, there are two ways to manage translated messages:
 1. Store all your translations in source code using annotated interfaces
 2. Store translations in Java resource bundles, accesed via a special set of interfaces
 
-Unless you really need to use resource bundles, give the annotation-based approach a try. Here's how a typical internationalised programme would look like:
+Unless you really need to use resource bundles, give the annotation-based approach a try. 
+
+Storing translations in source code
+-----------------------------------
+
+Here's how a typical internationalised programme would look like:
 
 ```java
 /**
@@ -74,3 +79,48 @@ public class CalendarWidgetWindow{
 The concept works for small projects as well as for large ones. If you ever need to turn back to
 using the text-based resource bundles you can still do so by using the resource bundle support
 feature (link: *work-in-progress*).
+
+Configuring C10N
+----------------
+
+Each of the method annotations (such as `@En` and `@Ru`) are predefined to bind to a particular locale. 
+C10N contains a predefined set of bindings for each of the language locale constants in the [java.util.Locale API][LocaleAPI].
+
+You can bind your own annotations with `C10N.configure()` method:
+
+```java
+/*
+ * Annotation must have RUNTIME retention
+ * and must declare a `String value()` method
+ */
+@Target(ElementType.METHOD)
+@Retention(RetentionPolicy.RUNTIME)
+public @interface MyLanguage {
+  String value();
+}
+
+@Target(ElementType.METHOD)
+@Retention(RetentionPolicy.RUNTIME)
+public @interface Default {
+  String value();
+}
+
+
+public static void main(String[] args){
+  /*
+   * put this code before you access your c10n messages
+   */
+  C10N.configure(new C10NConfigBase(){
+    @Override
+    public void configure() {
+      bindAnnotation(MyLanguage.class).toLocale(new Locale("my","locale"));
+      // fallback to this annotation if no better match found
+      bindAnnotation(Default.class);
+    }
+  }
+}
+```
+*Note:* Locale search algorithm is the same as the one for [Java resource bundles][JavaResourceBundles].
+
+  [LocaleAPI]: http://docs.oracle.com/javase/6/docs/api/java/util/Locale.html "java.util.Locale API JDK6"
+  [JavaResourceBundles]: http://docs.oracle.com/javase/tutorial/i18n/resbundle/concept.html "How a ResourceBundle is Related to a Locale"
