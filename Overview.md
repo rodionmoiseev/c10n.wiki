@@ -67,11 +67,10 @@ public interface CalendarWidgetComposed{
  */
 public class CalendarWidgetWindow{
   private CalndarWidget cal = C10N.get(CalendarWidget.class);
-  // OR
-  private CalndarWidgetComposed calC = C10N.get(CalendarWidgetComposed.class);
-
   private JButton okButton = new JButton(cal.ok());
-  // OR
+
+  // OR using composition
+  private CalndarWidgetComposed calC = C10N.get(CalendarWidgetComposed.class);
   private JButton okButtonC = new JButton(calC.buttons().ok());
 }
 ```
