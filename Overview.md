@@ -3,11 +3,12 @@ C10N Usage Overview
 
 With c10n, there are two ways to manage translated messages:
 
-1. Store all your translations in source code using annotated interfaces
-2. Store translations in Java resource bundles, accesed via a special set of interfaces
+1. Store all your translations in source code [using annotated interfaces](#c10n-using-annotations)
+2. Store translations in [Java resource bundles](#c10n-using-bundles), accesed via a special set of interfaces
 
 Unless you really need to use resource bundles, give the annotation-based approach a try. 
 
+<a name="wiki-c10n-using-annotations"/>
 Storing translations in source code
 -----------------------------------
 
@@ -79,8 +80,8 @@ The concept works for small projects as well as for large ones. If you ever need
 using the text-based resource bundles you can still do so by using the resource bundle support
 feature (link: *work-in-progress*).
 
-Configuring C10N
-----------------
+### Configuring C10N to use with annotations
+--------------------------------------------
 
 Each of the method annotations (such as `@En` and `@Ru`) are predefined to bind to a particular locale. 
 C10N contains a predefined set of bindings for each of the language locale constants in the [java.util.Locale API][LocaleAPI].
@@ -120,6 +121,14 @@ public static void main(String[] args){
 }
 ```
 *Note:* Locale search algorithm is the same as the one for [Java resource bundles][JavaResourceBundles].
+
+<a name="wiki-c10n-using-bundles"/>
+Storing translations in resource bundles
+----------------------------------------
+
+*This part of the API is not yet decided, please bear with me for a bit.*
+
+
 
   [LocaleAPI]: http://docs.oracle.com/javase/6/docs/api/java/util/Locale.html "java.util.Locale API JDK6"
   [JavaResourceBundles]: http://docs.oracle.com/javase/tutorial/i18n/resbundle/concept.html "How a ResourceBundle is Related to a Locale"
