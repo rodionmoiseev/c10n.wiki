@@ -84,7 +84,7 @@ feature (link: *work-in-progress*).
 --------------------------------------------
 
 Each of the method annotations (such as `@En` and `@Ru`) are predefined to bind to a particular locale. 
-C10N contains a predefined set of bindings for each of the language locale constants in the [java.util.Locale API][LocaleAPI].
+C10N contains a predefined set of bindings for each of the language locale constants in the [`java.util.Locale`][LocaleAPI] API.
 
 You can bind your own annotations with `C10N.configure()` method:
 
@@ -128,7 +128,39 @@ Storing translations in resource bundles
 
 *This part of the API is not yet decided, please bear with me for a bit.*
 
+Customising C10N behaviour
+--------------------------
+
+Various parts the message translation process can be customised:
+
+### Dynamically changing the locale
+-----------------------------------
+
+By default the locale is retrieved using [`Locale#getDefault()`][LocaleGetDefault] method.
+You can change the locale by using the respective `Locale#setLocale(Locale)` method. This will
+have immediate effect.
+
+Alternatively you can inject a custom locale provision logic, by implementing the `LocaleProvider`
+interface and configuring it as follows:
+
+```java
+C10N.configure(new C10NConfigBase(){
+  @Override
+  public void configure(){
+    bindLocaleProvider(new LocaleProvder(){
+      @Override
+      public Locale getLocale(){
+        //your custom logic goes here ...
+        return myGuiSettings().getUserSpecifiedLocale();
+      }
+    });
+  }
+}
+```
+Change in the locale returned by `getLocale()` method will have immediate effect, therefore
+any consequent calls to c10n-interfaces will return messages bound to the new locale.
 
 
   [LocaleAPI]: http://docs.oracle.com/javase/6/docs/api/java/util/Locale.html "java.util.Locale API JDK6"
+  [LocaleGetDefault]: http://docs.oracle.com/javase/6/docs/api/java/util/Locale.html#getDefault() "java.util.Locale#getDefault() method API JDK6"
   [JavaResourceBundles]: http://docs.oracle.com/javase/tutorial/i18n/resbundle/concept.html "How a ResourceBundle is Related to a Locale"
