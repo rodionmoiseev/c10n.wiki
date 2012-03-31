@@ -86,7 +86,22 @@ feature (link: *work-in-progress*).
 Each of the method annotations (such as `@En` and `@Ru`) are predefined to bind to a particular locale. 
 C10N contains a predefined set of bindings for each of the language locale constants in the [`java.util.Locale`][LocaleAPI] API.
 
-You can bind your own annotations with `C10N.configure()` method:
+In order just use the predefined annotations, include them in your `C10N.configure()`, as follows:
+
+```java
+public static void main(String[] args){
+  /*
+   * put this code before you access your c10n messages
+   */
+  C10N.configure(new C10NConfigBase(){
+    @Override
+    public void configure() {
+      install(new DefaultC10NAnnotations());
+    }
+  });
+}
+```
+You can additionally bind your own annotations:
 
 ```java
 /*
@@ -107,17 +122,16 @@ public @interface Default {
 
 
 public static void main(String[] args){
-  /*
-   * put this code before you access your c10n messages
-   */
   C10N.configure(new C10NConfigBase(){
     @Override
     public void configure() {
+      install(new DefaultC10NAnnotations());
+
       bindAnnotation(MyLanguage.class).toLocale(new Locale("my","locale"));
       // fallback to this annotation if no better match found
       bindAnnotation(Default.class);
     }
-  }
+  });
 }
 ```
 *Note:* Locale search algorithm is the same as the one for [Java resource bundles][JavaResourceBundles].
@@ -155,12 +169,73 @@ C10N.configure(new C10NConfigBase(){
       }
     });
   }
-}
+});
 ```
 Change in the locale returned by `getLocale()` method will have immediate effect, therefore
-any consequent calls to c10n-interfaces will return messages bound to the new locale.
+any consequent calls to c10n interfaces will return messages bound to the new locale.
+
+### Injecting C10N interfaces with Guice
+----------------------------------------
+
+If you are using [Guice][guice], c10n interfaces can be automatically injected for you via
+the `C10NModule` (*TODO:* part of *c10n-ext-guice.jar*). 
+
+In order to enable auto-detection of c10n interfaces, every interfaces has to be annotated 
+with the `@C10NMessages` interface. Note, that scanning for c10n interfaces also transitively 
+introduces a runtime dependency on [reflections][reflections] library.
+
+Sample usage:
+
+```java
+/*
+ * 1. Annotate your c10n interfaces with @C10NMessages
+ */
+@C10NMessages
+public interfaces MyMessages{
+  @En("Hello, C10N!")
+  String greeting();
+}
+
+/*
+ * 2. Your entry point containing Guice injector configuration
+ */
+public void main(String[] args){
+  Injector injector = Guice.createInjector(new MyAppModule(), ..., 
+                                           //Add c10n guice module
+                                           C10NModule.scanPackages("com.myapp"));
+}
+
+/*
+ * 3. Simply add c10n interfaces as a constructor/field injected dependency
+ */
+public class MyClass{
+  @Inject
+  public MyClass(MyMessages msg){
+    System.out.println("Greeting: " + msg.greeting());
+  }
+}
+```
+
+If you would like to avoid the additional runtime dependency, you can bind your c10n interfaces
+by hand by adding your own Guice module.
+
+```java
+public C10NMessagesModule extends AbstractModule{
+  @Override
+  protected void configure() {
+    //hand-bind each of your c10n interfaces
+    bind(MyMessages.class).toInstance(C10N.get(MyMessages.class));
+  }
+}
+```
+
+*Tip:* If you have lots of c10n interfaces and don't mind using field-injections, you can use the 
+[Log4J logger custom injection technique][guice-custominjections] to save yourself some typing.
 
 
   [LocaleAPI]: http://docs.oracle.com/javase/6/docs/api/java/util/Locale.html "java.util.Locale API JDK6"
   [LocaleGetDefault]: http://docs.oracle.com/javase/6/docs/api/java/util/Locale.html#getDefault() "java.util.Locale#getDefault() method API JDK6"
   [JavaResourceBundles]: http://docs.oracle.com/javase/tutorial/i18n/resbundle/concept.html "How a ResourceBundle is Related to a Locale"
+  [guice]: http://code.google.com/p/google-guice/ "Google Guice"
+  [reflections]: http://code.google.com/p/reflections/ "Reflections: Java runtime metadata analysis"
+  [guice-custominjections]: http://code.google.com/p/google-guice/wiki/CustomInjections "Custom injections in Guice"
