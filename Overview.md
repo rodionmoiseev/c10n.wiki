@@ -80,6 +80,7 @@ The concept works for small projects as well as for large ones. If you ever need
 using the text-based resource bundles you can still do so by using the resource bundle support
 feature (link: *work-in-progress*).
 
+<a name="wiki-c10n-configuring-annotations"/>
 ### Configuring C10N to use with annotations
 --------------------------------------------
 
