@@ -3,6 +3,8 @@ Downloading C10N
 
 *Note:* There is not release version yet, use latest snapshot instead.
 
+Just grab the latest jar from [master/c10n-mvn-repo/snapshots/c10n/c10n-core/1.0-SNAPSHOT][1.0-SNAPSHOT-repo] folder, or use one of methods below.
+
 Maven
 -----
 Add the dependency and repository to your `pom.xml`.
@@ -51,3 +53,5 @@ dependencies {
   compile group: 'c10n', name: 'c10n-core', version: '1.0-SNAPSHOT'
 }
 ```
+
+ [1.0-SNAPSHOT-repo]: https://github.com/rodionmoiseev/c10n/tree/master/c10n-mvn-repo/snapshots/c10n/c10n-core/1.0-SNAPSHOT "1.0-SNAPSHOT repository"
