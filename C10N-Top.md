@@ -8,5 +8,6 @@ external tools. See [[the guide|overview]] for some sample code.
 *Note:* C10N is still alpha. I am currently working on the first release.
 
 * [[C10N Guide|overview]]
+* [[Download|download]]
 * [[Release roadmap|roadmap]]
 * [[Contributing|contributing]]
