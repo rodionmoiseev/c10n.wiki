@@ -5,6 +5,11 @@ Downloading C10N
 
 Just grab the latest jar from [master/c10n-mvn-repo/snapshots/c10n/c10n-core/1.0-SNAPSHOT][1.0-SNAPSHOT-repo] folder, or use one of methods below.
 
+Currently there are two jars for you to download:
+
+1. `c10n-core` - Contains the main API and functionality (required)
+2. `c10n-ext-guice` - Contains Guice integration module (optional)
+
 Maven
 -----
 Add the dependency and repository to your `pom.xml`.
@@ -13,6 +18,12 @@ Add the dependency and repository to your `pom.xml`.
 <dependency>
   <groupId>c10n</groupId>
   <artifactId>c10n-core</artifactId>
+  <version>1.0-SNAPSHOT</version>
+</dependency>
+<!-- optional Guice integration module -->
+<dependency>
+  <groupId>c10n</groupId>
+  <artifactId>c10n-ext-guice</artifactId>
   <version>1.0-SNAPSHOT</version>
 </dependency>
 ```
@@ -51,6 +62,8 @@ repositories{
 
 dependencies {
   compile group: 'c10n', name: 'c10n-core', version: '1.0-SNAPSHOT'
+  //Optional Guice integration module
+  compile group: 'c10n', name: 'c10n-ext-guice', version: '1.0-SNAPSHOT'
 }
 ```
 
