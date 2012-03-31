@@ -13,7 +13,7 @@ Features:
 * [[Customisation of locale retrieval logic|overview#wiki-c10n-locale-provider]] (`LocaleProvider`)
 * [[Guice support|overview#wiki-c10n-guice-configuration]] (separate jar: c10n-ext-guice.jar)
 
-Next Release, ver 1.1+
+Future Releases, ver 1.1+
 -----------------------
 
 Some planned features:
