@@ -102,6 +102,8 @@ public static void main(String[] args){
   });
 }
 ```
+
+<a name="wiki-c10n-configuring-annotations-custom"/>
 You can additionally bind your own annotations:
 
 ```java
