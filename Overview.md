@@ -157,6 +157,7 @@ By default the locale is retrieved using [`Locale#getDefault()`][LocaleGetDefaul
 You can change the locale by using the respective `Locale#setLocale(Locale)` method. This will
 have immediate effect.
 
+<a name="wiki-c10n-locale-provider"/>
 Alternatively you can inject a custom locale provision logic, by implementing the `LocaleProvider`
 interface and configuring it as follows:
 
