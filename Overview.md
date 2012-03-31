@@ -178,6 +178,7 @@ C10N.configure(new C10NConfigBase(){
 Change in the locale returned by `getLocale()` method will have immediate effect, therefore
 any consequent calls to c10n interfaces will return messages bound to the new locale.
 
+<a name="wiki-c10n-guice-configuration"/>
 ### Injecting C10N interfaces with Guice
 ----------------------------------------
 
