@@ -12,6 +12,7 @@ Follow these steps to set up c10n in Eclipse:
 1. Checkout the sources. Let's say to `/home/rodion/c10n`.
 2. Generate Eclipse settings files (`.project`, `.classpath`, etc.) by running:
 ```
+$ cd /home/rodion/c10n/master
 $ gradle eclipse
 ```
 3. Import the projects into Eclipse: 
