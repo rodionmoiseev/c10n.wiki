@@ -22,6 +22,7 @@ Some planned features:
  * Checking for duplicates
  * Checking for missing/untranslated resources
 * Additional c10n-interface extensions:
+ * Enums and dynamic translations. [[The idea|enum-dynamic]]
  * Advanced plurals handling
  * Aiding of localisation for exceptions
  * Reading messages from external files
