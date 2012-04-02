@@ -38,4 +38,6 @@ enum Language{
 }
 ```
 
-... *had to go. in-progress* ...
+This would work nicely in most situations. 
+
+There is still a challenge of context sensitive localisation. For instance, the word *English* in  `"I speak English"` and in `"I speak the English language"` is the same word in English but would have different form in Russian: `"po-angliski"` and `"Angliskiy"` respectively.
