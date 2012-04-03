@@ -81,11 +81,11 @@ void main(){
   C10N.configure(new C10ConfigBase(){
     @Override
     public void configure(){
-      bindFunc(Units.class)
-        .to(Locale.ENGLISH, new ImperialUnits()) //or ImperialUnits.class
+      bind(Units.class)
+        .to(ImperialUnits.class, Locale.UK) //possibly bind to new ImperialUnits()?
         // Optional fallback. 
         // If not specified will be rendered as specified by @C10NDef
-        .fallbackTo(new MetricUnits());
+        .to(MetricUnits.class);
     }
   });
 }
