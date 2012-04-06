@@ -36,7 +36,7 @@ public interface Buttons{
  * A class using the messages.
  */
 public class ConfirmationDialogWindow {
-  private static final ConfirmationDialog msg = C10N.get(Buttons.class);
+  private static final Buttons msg = C10N.get(Buttons.class);
   private final JButton okButton = new JButton(msg.ok());
   private final JButton cancelButton = new JButton(msg.cancel());
   private final JButton confirmButton = new JButton(msg.confirmationText("my action"));
@@ -67,11 +67,11 @@ public interface CalendarWidgetComposed{
  * Using the above is as you would expect
  */
 public class CalendarWidgetWindow{
-  private CalndarWidget cal = C10N.get(CalendarWidget.class);
+  private CalendarWidget cal = C10N.get(CalendarWidget.class);
   private JButton okButton = new JButton(cal.ok());
 
   // OR using composition
-  private CalndarWidgetComposed calC = C10N.get(CalendarWidgetComposed.class);
+  private CalendarWidgetComposed calC = C10N.get(CalendarWidgetComposed.class);
   private JButton okButtonC = new JButton(calC.buttons().ok());
 }
 ```
