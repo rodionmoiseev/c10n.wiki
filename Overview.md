@@ -165,7 +165,7 @@ interface and configuring it as follows:
 C10N.configure(new C10NConfigBase(){
   @Override
   public void configure(){
-    bindLocaleProvider(new LocaleProvder(){
+    bindLocaleProvider(new LocaleProvider(){
       @Override
       public Locale getLocale(){
         //your custom logic goes here ...
