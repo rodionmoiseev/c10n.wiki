@@ -200,6 +200,73 @@ that is the closest to the c10n interface in question. The closest configuration
 the class package hierarchy; configurations that are on the same hierarchy level are resolved
 alphabetically by class name (*TODO: detailed documentation*).
 
+<a name="wiki-c10n-locale-sensitive-conversion"/>
+### Complex Locale-sensitive Conversion
+-----------------------------------
+You can create complex locale-sensitive logic by binding different custom
+implementations of an interface for each locale.
+
+Consider an example, where you are required to display distance in units based
+on the current locale. For instance, a `distanceOf(0.91)` could be localised as
+
+ 1. `"0.91 meters"` for the metric system
+ 2. `"1 yard"` for the imperial unit system
+
+Such conversion can be achieved by creating a `Units` interface with
+two implementations: `ImperialUnits` for the `Locale.UK` and `MetricUnits` for
+all other locales:
+
+```java
+/*
+ * Declare a c10n interface containing the conversion function
+ */
+interface Units{
+  String distanceOf(int amount);
+}
+
+/*
+ * Provide your implementations
+ */
+public class ImperialUnits implements Units{
+  @Override
+  String distanceOf(int amount){ return Float.toString(amount / 0.91f) + " yards"; }
+}
+
+public class MetricUnits implements Units{
+  @Override
+  String distanceOf(int amount){ return amount + " meters"; }
+}
+```
+
+Now bind implementations to their respective locales. By omitting the locale
+binding you can tell C10N to use the implementation as the default (fallback).
+
+```java
+C10N.configure(new C10ConfigBase(){
+  @Override
+  public void configure(){
+    bind(Units.class)
+      .to(ImperialUnits.class, Locale.UK)
+      .to(MetricUnits.class);
+  }
+});
+```
+
+*Note:* Implementation classes must have a public no-args constructor.
+
+When C10N cannot find an appropriate implementation binding it will look to
+see if there is an annotation on the method, so in the example above, the
+default conversion to `amount + " meters"` can also be declared as:
+
+```java
+interface Units{
+  @C10NDef("{0} meters")
+  String distanceOf(int amount);
+}
+```
+
+or instead of implementing `MetricUnits` class.
+
 <a name="wiki-c10n-guice-configuration"/>
 ### Injecting C10N interfaces with Guice
 ----------------------------------------
