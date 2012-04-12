@@ -72,7 +72,7 @@ SBT
 Add the dependency and the resolver to your `Build.scala`.
 
 ```scala
-"c10n" % "c10n-core" % "1.0-SNAPSHOT"
+"c10n" % "c10n-core" % "1.0-SNAPSHOT" withSources()
 resolvers += "C10N" at "https://raw.github.com/rodionmoiseev/c10n/master/c10n-mvn-repo/snapshots/"
 ```
 
