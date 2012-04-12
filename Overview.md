@@ -94,12 +94,7 @@ public static void main(String[] args){
   /*
    * put this code before you access your c10n messages
    */
-  C10N.configure(new C10NConfigBase(){
-    @Override
-    public void configure() {
-      install(new DefaultC10NAnnotations());
-    }
-  });
+  C10N.configure(new DefaultC10NAnnotations());
 }
 ```
 
