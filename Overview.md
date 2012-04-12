@@ -178,6 +178,33 @@ C10N.configure(new C10NConfigBase(){
 Change in the locale returned by `getLocale()` method will have immediate effect, therefore
 any consequent calls to c10n interfaces will return messages bound to the new locale.
 
+<a name="wiki-c10n-modules"/>
+### Modularising C10N Configuration
+-----------------------------------
+C10N configuration can be split across several configuration classes (extending `C10NConfigBase`).
+Typically this is useful in multi-project setups.
+
+Configuration modules for sub-projects and sub-packages can be *installed* using the idiom below:
+
+```java
+C10N.configure(new C10NConfigBase(){
+  @Override
+  public void configure(){
+    install(new ChildModule1());
+    install(new ChildModule2());
+  }
+});
+```
+
+*Note:* All modules installed inside the child modules are recursively included. 
+
+As a rule, it is best to avoid defining conflicting bindings in child and parent configurations
+to avoid strange behaviour. 
+When there is a conflicting setup, C10N will attempt to use the binding defined in the configuration
+that is the closest to the c10n interface in question. The closest configuration is determined by
+the class package hierarchy; configurations that are on the same hierarchy level are resolved
+alphabetically by class name (*TODO: detailed documentation*).
+
 <a name="wiki-c10n-guice-configuration"/>
 ### Injecting C10N interfaces with Guice
 ----------------------------------------
