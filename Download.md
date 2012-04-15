@@ -1,8 +1,8 @@
 Downloading C10N
 ================
 
-Latest Release Version
-----------------------
+Latest Release Version (1.0-rc1)
+--------------------------------
 
 Please use the release candidate for the first release version 1.0.
 
