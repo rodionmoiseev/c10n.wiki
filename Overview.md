@@ -138,7 +138,7 @@ public static void main(String[] args){
 Storing translations in resource bundles
 ----------------------------------------
 
-*This part of the API is not yet decided, please bear with me for a bit.*
+*This part of the API is not included in the 1.0 release. Please bear with me until version 1.1+*
 
 Customising C10N behaviour
 --------------------------
