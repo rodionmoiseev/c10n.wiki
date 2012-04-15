@@ -67,4 +67,28 @@ $ gradle cleanIdea idea
 
 This may cause IDEA to prompt you asking to reload the project.
 
+How to build
+------------
+
+To build and test the core project:
+
+```
+$ cd core
+$ gradle build
+```
+
+To create jars (omit the jar tasks that you don't need):
+
+```
+$ cd core
+$ gradle jar sourcesJar guiceJar guiceSourcesJar
+```
+
+To update the maven repo (omit `uploadGuiceArchives` to skip updating `core-ext-guice.jar`):
+
+```
+$ cd core
+$ gradle uploadArchives uploadGuiceArchives
+```
+
  [gradle]: http://www.gradle.org/ "Gradle - Build automation tool"
