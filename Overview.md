@@ -80,6 +80,12 @@ The concept works for small projects as well as for large ones. If you ever need
 using the text-based resource bundles you can still do so by using the resource bundle support
 feature (link: *work-in-progress*).
 
+<a name="wiki-c10n-javadoc"/>
+*Tip:* Default C10N annotations will also appear in the JavaDoc. Most IDEs (e.g. Eclipse, IntelliJ IDEA, etc.)
+will give you a preview of the JavaDoc when you mouse-over the method calling code:
+
+![JavaDoc showcase](images/javadoc-showcase.png)
+
 <a name="wiki-c10n-configuring-annotations"/>
 ### Configuring C10N to use with annotations
 --------------------------------------------
@@ -108,6 +114,7 @@ You can additionally bind your own annotations:
  */
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
+@Documented
 public @interface MyLanguage {
   String value();
 }
@@ -132,6 +139,10 @@ public static void main(String[] args){
   });
 }
 ```
+
+The `@Documented` meta-annotation is optional, but is useful for making sure translations get generated
+in the JavaDoc, as well as [this nice IDE bonus](#c10n-javadoc).
+
 *Note:* Locale search algorithm is the same as the one for [Java resource bundles][JavaResourceBundles].
 
 <a name="wiki-c10n-using-bundles"/>
