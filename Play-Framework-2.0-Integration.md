@@ -144,6 +144,8 @@ Or create and use the c10n interface instance directly in the template:
 </h1>
 ```
 
+See also: [[ Scala Integration | Scala-Integration ]]
+
  [playframework-hp]: http://www.playframework.org/ "Play Framework 2.0"
  [playframework-global-settings]: https://github.com/playframework/Play20/wiki/JavaGlobal "Play Framework 2.0 Global Application Settings"
  [jdk6-locale-constr]: http://docs.oracle.com/javase/6/docs/api/java/util/Locale.html#Locale(java.lang.String) "JDK6 Locale(String language) constructor API"
