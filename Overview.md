@@ -18,6 +18,7 @@ Here's how a typical internationalised programme would look like:
 /**
  * All translations are bound to an interface method. Note the arguments.
  */
+@C10NMessages //only required when using composition. See CalendarWidgetComposed class below
 public interface Buttons{
   @En("OK")
   @Ru("Da")
@@ -55,7 +56,8 @@ public interface CalendarWidget extends Buttons{
 }
 // or if you prefer composition
 public interface CalendarWidgetComposed{
-  //requires no special annotations
+  //Currently requires Buttons class to be 
+  //annotated with @C10NMessages annotation to work
   Buttons buttons();
 
   @En("Calendar")
