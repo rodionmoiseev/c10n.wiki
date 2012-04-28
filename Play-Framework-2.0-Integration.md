@@ -11,7 +11,7 @@ object ApplicationBuild extends Build {
 
     val appDependencies = Seq(
       // Add c10n dependency
-      "c10n" % "c10n-core" % "1.0-rc2"
+      "c10n" % "c10n-core" % "1.0"
     )
     
     val main = PlayProject(appName, appVersion, appDependencies, mainLang = JAVA).settings(

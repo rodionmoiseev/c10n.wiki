@@ -1,12 +1,12 @@
 Downloading C10N
 ================
 
-Latest Release Version (1.0-rc2)
---------------------------------
+Latest Release Version: 1.0
+----------------------------
 
-Please use the release candidate for the first release version 1.0.
+Please use the latest release version 1.0.
 
-Just grab the `c10n-core-1.0-rc2.jar` from [master/c10n-mvn-repo/releases/c10n/c10n-core/1.0-rc2][1.0-rc2-repo] folder, or use one of methods below.
+Just grab the `c10n-core-1.0.jar` from [master/c10n-mvn-repo/releases/c10n/c10n-core/1.0][1.0-repo] folder, or use one of methods below.
 
 Currently there are two jars for you to download:
 
@@ -21,13 +21,13 @@ Add the dependency and repository to your `pom.xml`.
 <dependency>
   <groupId>c10n</groupId>
   <artifactId>c10n-core</artifactId>
-  <version>1.0-rc2</version>
+  <version>1.0</version>
 </dependency>
 <!-- optional Guice integration module -->
 <dependency>
   <groupId>c10n</groupId>
   <artifactId>c10n-ext-guice</artifactId>
-  <version>1.0-rc2</version>
+  <version>1.0</version>
 </dependency>
 ```
 
@@ -64,9 +64,9 @@ repositories{
 }
 
 dependencies {
-  compile group: 'c10n', name: 'c10n-core', version: '1.0-rc2'
+  compile group: 'c10n', name: 'c10n-core', version: '1.0'
   //Optional Guice integration module
-  compile group: 'c10n', name: 'c10n-ext-guice', version: '1.0-rc2'
+  compile group: 'c10n', name: 'c10n-ext-guice', version: '1.0'
 }
 ```
 
@@ -75,7 +75,7 @@ dependencies {
 Add the dependency and the resolver to your `Build.scala`.
 
 ```scala
-"c10n" % "c10n-core" % "1.0-rc2" withSources()
+"c10n" % "c10n-core" % "1.0" withSources()
 resolvers += "C10N" at "https://raw.github.com/rodionmoiseev/c10n/master/c10n-mvn-repo/releases/"
 ```
 
@@ -93,13 +93,13 @@ Add the dependency and repository to your `pom.xml`.
 <dependency>
   <groupId>c10n</groupId>
   <artifactId>c10n-core</artifactId>
-  <version>1.0-SNAPSHOT</version>
+  <version>1.1-SNAPSHOT</version>
 </dependency>
 <!-- optional Guice integration module -->
 <dependency>
   <groupId>c10n</groupId>
   <artifactId>c10n-ext-guice</artifactId>
-  <version>1.0-SNAPSHOT</version>
+  <version>1.1-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -137,9 +137,9 @@ repositories{
 }
 
 dependencies {
-  compile group: 'c10n', name: 'c10n-core', version: '1.0-SNAPSHOT'
+  compile group: 'c10n', name: 'c10n-core', version: '1.1-SNAPSHOT'
   //Optional Guice integration module
-  compile group: 'c10n', name: 'c10n-ext-guice', version: '1.0-SNAPSHOT'
+  compile group: 'c10n', name: 'c10n-ext-guice', version: '1.1-SNAPSHOT'
 }
 ```
 
@@ -148,9 +148,9 @@ dependencies {
 Add the dependency and the resolver to your `Build.scala`.
 
 ```scala
-"c10n" % "c10n-core" % "1.0-SNAPSHOT" withSources()
+"c10n" % "c10n-core" % "1.1-SNAPSHOT" withSources()
 resolvers += "C10N" at "https://raw.github.com/rodionmoiseev/c10n/master/c10n-mvn-repo/snapshots/"
 ```
 
  [1.1-SNAPSHOT-repo]: https://github.com/rodionmoiseev/c10n/tree/master/c10n-mvn-repo/snapshots/c10n/c10n-core/1.1-SNAPSHOT "1.1-SNAPSHOT repository"
- [1.0-rc2-repo]: https://github.com/rodionmoiseev/c10n/tree/master/c10n-mvn-repo/releases/c10n/c10n-core/1.0-rc2 "1.0-rc2 repository"
+ [1.0-repo]: https://github.com/rodionmoiseev/c10n/tree/master/c10n-mvn-repo/releases/c10n/c10n-core/1.0 "1.0 repository"
