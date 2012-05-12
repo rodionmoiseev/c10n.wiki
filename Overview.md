@@ -21,15 +21,15 @@ Here's how a typical internationalised programme would look like:
 @C10NMessages //only required when using composition. See CalendarWidgetComposed class below
 public interface Buttons{
   @En("OK")
-  @Ru("Da")
+  @Ru("Да")
   String ok();
   
   @En("Cancel")
-  @Ru("Otmena")
+  @Ru("Отмена")
   String cancel();
   
   @En("Are you sure you want to {0}?")
-  @Ru("Vy uvereny chto hotite {0}?")
+  @Ru("Вы уверены что хотите {0}?")
   String confirmationText(String action);
 }
 
@@ -51,7 +51,7 @@ and modularise your code as you see fit. For example:
 ```java
 public interface CalendarWidget extends Buttons{
   @En("Calendar")
-  @Ru("Kalendar")
+  @Ru("Календарь")
   String widgetTitle();
 }
 // or if you prefer composition
@@ -61,7 +61,7 @@ public interface CalendarWidgetComposed{
   Buttons buttons();
 
   @En("Calendar")
-  @Ru("Kalendar")
+  @Ru("Календарь")
   String widgetTitle();
 }
 
