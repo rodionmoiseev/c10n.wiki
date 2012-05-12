@@ -15,7 +15,7 @@ enum Language{
 
 interface Profile{
   @En("I speak {0} and {1}")
-  @Ru("Ya govoryu po-{0} i po-{1}")
+  @Ru("Я говорю по-{0} и по-{1}")
   String iSpeak(Language lang1, Language lang2);
 }
 
@@ -32,15 +32,15 @@ The solution is to apply annotations with localised text directly to `Enum` fiel
 ```java
 enum Language{
   @En("English")
-  @Ru("angliski")
+  @Ru("Английский")
   English, 
 
   @En("Russian")
-  @Ru("russki")
+  @Ru("Русский")
   Russian
 }
 ```
 
 This would work nicely in most situations. 
 
-There is still a challenge of context sensitive localisation. For instance, the word *English* in  `"I speak English"` and in `"I speak the English language"` is the same word in English but would have different form in Russian: `"po-angliski"` and `"Angliskiy"` respectively.
+There is still a challenge of context sensitive localisation. For instance, the word *English* in  `"I speak English"` and in `"I speak the English language"` is the same word in English but would have different form in Russian: `"По-английски"` and `"Английский"` respectively.
