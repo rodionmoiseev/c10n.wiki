@@ -32,7 +32,7 @@ object Main {
   @C10NMessages
   trait Gui {
     @En("C10N user")
-    @Ru("Polzovatel' C10N")
+    @Ru("Пользователь C10N")
     def hello: String
     def menu: Menu
   }
@@ -40,7 +40,7 @@ object Main {
   @C10NMessages
   trait Menu {
     @En("File Menu")
-    @Ru("Menyu-fayl")
+    @Ru("Файл-меню")
     def file: String
     def print: PrintMenu
   }
@@ -48,17 +48,17 @@ object Main {
   @C10NMessages
   trait PrintMenu extends ExtendedPrintMenu{
     @En("Page Settings ...")
-    @Ru("Nastroiki stranitsy ...")
+    @Ru("Настройки страницы ...")
     def pageSettings: String = "default values are ignored, sorry."
 
     @En("Print with {0}")
-    @Ru("Pechat' na {0}")
+    @Ru("Распечатать на {0}")
     def execute(printerName: String): String
   }
 
   trait ExtendedPrintMenu{
     @En("red button")
-    @Ru("krasnaya knopka")
+    @Ru("красная кнопка")
     def redButton: String
   }
 }
