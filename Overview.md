@@ -339,6 +339,9 @@ public C10NMessagesModule extends AbstractModule{
 *Tip:* If you have lots of c10n interfaces and don't mind using field-injections, you can use the 
 [Log4J logger custom injection technique][guice-custominjections] to save yourself some typing.
 
+#### Notes on Integrating with Guice in Servlets
+
+If you are using [Guice in a Servlet environment][guice-servlet], you will have to make sure that your `C10N.configure()` is executed before your `GuiceServletContextListener.contextInitialized()`. This can be achieved by making sure the call to `configure()` is placed before the call to `super.contextInitialized()`. Alternatively, you can place `C10N.configure()` in its own `ServletContextListener` and make sure it appears before Guice's one in `web.xml` descriptor.
 
   [LocaleAPI]: http://docs.oracle.com/javase/6/docs/api/java/util/Locale.html "java.util.Locale API JDK6"
   [LocaleGetDefault]: http://docs.oracle.com/javase/6/docs/api/java/util/Locale.html#getDefault() "java.util.Locale#getDefault() method API JDK6"
@@ -346,3 +349,4 @@ public C10NMessagesModule extends AbstractModule{
   [guice]: http://code.google.com/p/google-guice/ "Google Guice"
   [reflections]: http://code.google.com/p/reflections/ "Reflections: Java runtime metadata analysis"
   [guice-custominjections]: http://code.google.com/p/google-guice/wiki/CustomInjections "Custom injections in Guice"
+  [guice-servlet]: http://code.google.com/p/google-guice/wiki/Servlets "Getting started with Web and Servlets"
