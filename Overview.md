@@ -151,7 +151,211 @@ in the JavaDoc, as well as [this nice IDE bonus](#c10n-javadoc).
 Storing translations in resource bundles
 ----------------------------------------
 
-*This part of the API is not included in the 1.0 release. Please bear with me until version 1.1+*
+*Since version 1.1*
+
+Translations can be optionally stored in [resource bundles][JavaResourceBundles], instead of annotations.
+
+To configure resource bundles, simply bind one or more resource bundle names in your configuration:
+
+```java
+C10N.configure(new C10NConfigBase() {
+  @Override
+  protected void configure() {
+    //other configuration ...
+
+    //bind one or more bundles by their base name
+    bindBundle("com.myCompany.MyBundle");
+  }
+});
+```
+Then make sure `MyBundle.properties`, `MyBundle_myLocale.properties`, etc. are included in your classpath
+in appropriate packages. The mechanism for finding bundles is delegated to Java 
+built-in [resource bundles][JavaResourceBundles].
+
+### Bundle Key Binding
+----------------------
+
+By default, the bundle key that will be used for a particular method invocation on a c10n interface is
+defined as:
+
+```
+Class FQDN '.' Method Name ( '_' ArgumentType )*
+```
+
+Here are some examples:
+
+```java
+package com.myCompany;
+
+interface Messages{
+  /*
+   * key -> com.myCompany.Messages.greeting
+   */
+  String greeting();
+
+  /*
+   * key -> com.myCompany.Messages.greetingToPerson_String_int
+   */
+  String greetingToPerson(String name, int age);
+
+  interface SubMessages{
+    /*
+     * key -> com.myCompany.Messages.SubMessages.farewell
+     */
+    String farewell();
+  }
+}
+```
+
+### Customising Keys
+--------------------
+
+In order to override the default bundle key you can use the `@C10NKey` annotation:
+
+```java
+package com.myCompany;
+
+interface Messages{
+  /*
+   * key -> custom.key
+   */
+  @C10NKey("custom.key")
+  String greetingToPerson(String name, int age);
+}
+```
+
+If all methods in the interface share the same key prefix you can reuse the prefix
+by declaring the `@C10NKey` on the enclosing interface. You can choose to use
+the default method-name-based key, or specify your own with the annotation:
+
+```java
+package com.myCompany;
+
+@C10NKey("common.prefix")
+interface Messages{
+  /*
+   * key -> common.prefix.greetingToPerson_String_int
+   */
+  String greetingToPerson(String name, int age);
+
+  /*
+   * key -> common.prefix.hello
+   */
+  @C10NKey("hello")
+  String greeting();
+}
+```
+
+If you want to exclude one or more methods from the above rule, you can use an *absolute key*
+by prefixing your key with a dot. This will ignore the `@C10NKey` annotation on the enclosing
+class.
+
+```java
+package com.myCompany;
+
+@C10NKey("common.prefix")
+interface Messages{
+
+  //... other methods ...
+
+  /*
+   * key -> org.other.greeting
+   */
+  @C10NKey(".org.other.greeting")
+  String greeting();
+}
+```
+
+Interface prefix can also be declared in one of the super interfaces:
+
+```java
+package com.myCompany;
+
+@C10NKey("common.prefix")
+interface ParentMessages{
+  /*
+   * key -> common.prefix.parentGreeting
+   */
+  String parentGreeting();
+}
+
+interface ChildMessages extends ParentMessages{
+  /*
+   * key -> common.prefix.childGreeting
+   */
+  String childGreeting();
+}
+```
+
+*Note:* Interface prefix is searched in all extended interfaces recursively, in their declaration order, breadth-first.
+
+### Global Common Key Prefix
+----------------------------
+
+If all bundle keys in your application should have a common prefix, you can set it globally
+in your c10n configuration:
+
+```java
+C10N.configure(new C10NConfigBase() {
+  @Override
+  protected void configure() {
+    //other configuration ...
+
+    //bind one or more bundles by their base name
+    bindBundle("com.myCompany.MyBundle");
+
+    //set global prefix
+    setKeyPrefix("global.prefix");
+  }
+});
+```
+
+This will prepend all keys with the specified prefix (this includes absolute keys starting with a dot):
+
+```java
+package com.myCompany;
+
+@C10NKey("messages")
+interface Messages{
+  /*
+   * key -> global.prefix.messages.hello
+   */
+  @C10NKey("hello")
+  String greeting();
+
+  /*
+   * key -> global.prefix.absolute.key
+   */
+  @C10NKey(".absolute.key")
+  String greeting();
+}
+```
+
+### Debugging Key Binding
+-------------------------
+
+Bundle key binding can be somewhat opaque when facing a missing key problem.
+
+You can use the `setDebug(true)` method in your parent c10n configuration to get an output of
+all method-to-key bindings to standard out.
+
+```java
+C10N.configure(new C10NConfigBase() {
+  @Override
+  protected void configure() {
+    //other configuration ...
+
+    //enable debugging to stdout
+    setDebug(true);
+  }
+});
+```
+
+This will generate messages like shown below, to help you debug:
+
+```
+c10n: method com.myCompany.Messages.greeting was bound to bundle key 'global.prefix.com.myCompany.Messages.greeting'
+```
 
 Customising C10N behaviour
 --------------------------
