@@ -2,7 +2,7 @@ Contributing to C10N
 ====================
 
 C10N uses [gradle][gradle] build tool for compiling, running tests and building jars, etc.
-Please get yourself the latest version from the website (tested with 1.0-milestone-9).
+Please get yourself the latest version from the website (tested with 1.3).
 
 For Eclipse users:
 ------------------
