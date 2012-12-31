@@ -32,6 +32,7 @@ C10N.configure(new C10NConfigBase() {
 ```
 
 3) Try it
+
 ```java
 interface Balance{
   @En("Your balance is ${0}")
