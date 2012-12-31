@@ -22,7 +22,7 @@ Features (DRAFT):
  * Checking for duplicates
  * Checking for missing/untranslated resources
 * Additional c10n-interface extensions:
- * Enums and dynamic translations. [[The idea|enum-dynamic]]
+ * [[Parameter filters and enum translation|parameter-filters]]
  * Reading messages from external files
 * Resource bundle support 
 
