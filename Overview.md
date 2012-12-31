@@ -90,7 +90,6 @@ will give you a preview of the JavaDoc when you mouse-over the method calling co
 
 <a name="wiki-c10n-configuring-annotations"/>
 ### Configuring C10N to use with annotations
---------------------------------------------
 
 Each of the method annotations (such as `@En` and `@Ru`) are predefined to bind to a particular locale. 
 C10N contains a predefined set of bindings for each of the language locale constants in the [`java.util.Locale`][LocaleAPI] API.
@@ -173,7 +172,6 @@ in appropriate packages. The mechanism for finding bundles is delegated to Java
 built-in [resource bundles][JavaResourceBundles].
 
 ### Bundle Key Binding
-----------------------
 
 By default, the bundle key that will be used for a particular method invocation on a c10n interface is
 defined as:
@@ -208,7 +206,6 @@ interface Messages{
 ```
 
 ### Customising Keys
---------------------
 
 In order to override the default bundle key you can use the `@C10NKey` annotation:
 
@@ -290,7 +287,6 @@ interface ChildMessages extends ParentMessages{
 *Note:* Interface prefix is searched in all extended interfaces recursively, in their declaration order, breadth-first.
 
 ### Global Common Key Prefix
-----------------------------
 
 If all bundle keys in your application should have a common prefix, you can set it globally
 in your c10n configuration:
@@ -332,7 +328,6 @@ interface Messages{
 ```
 
 ### Debugging Key Binding
--------------------------
 
 Bundle key binding can be somewhat opaque when facing a missing key problem.
 
@@ -364,7 +359,6 @@ Various parts the message translation process can be customised:
 
 <a name="wiki-c10n-changing-locale"/>
 ### Dynamically changing the locale
------------------------------------
 
 There are two ways to tell C10N which locale to use:
 
@@ -404,7 +398,7 @@ any consequent calls to c10n interfaces will return messages bound to the new lo
 
 <a name="wiki-c10n-modules"/>
 ### Modularising C10N Configuration
------------------------------------
+
 C10N configuration can be split across several configuration classes (extending `C10NConfigBase`).
 Typically this is useful in multi-project setups.
 
@@ -431,7 +425,7 @@ alphabetically by class name (*TODO: detailed documentation*).
 
 <a name="wiki-c10n-locale-sensitive-conversion"/>
 ### Complex Locale-sensitive Conversion
------------------------------------
+
 You can create complex locale-sensitive logic by binding different custom
 implementations of an interface for each locale.
 
@@ -498,7 +492,6 @@ or instead of implementing `MetricUnits` class.
 
 <a name="wiki-c10n-guice-configuration"/>
 ### Injecting C10N interfaces with Guice
-----------------------------------------
 
 If you are using [Guice][guice], c10n interfaces can be automatically injected for you via
 the `C10NModule` (*TODO:* part of *c10n-ext-guice.jar*). 
