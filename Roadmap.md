@@ -18,6 +18,8 @@ Features:
 
 Features (DRAFT):
 
+* API improvements
+ * [[Specify locale at message proxy creation time|overview#wiki-c10n-changing-locale]]
 * Tools for testing (separate jar)
  * Checking for duplicates
  * Checking for missing/untranslated resources
