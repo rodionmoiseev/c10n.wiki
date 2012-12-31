@@ -168,6 +168,22 @@ Each locale can specify a custom external resource to fetch translated contents 
 
 Alternatively, you can use the `intRes` method, in the same manner to fetch text from files located on the classpath. For instance, `@En(intRes="com/example/text.txt")`.
 
+<a name="wiki-c10n-disable-formatting"/>
+Disabling Message Formatting
+----------------------------
+
+By default translated text is processed with [MessageFormat](http://docs.oracle.com/javase/6/docs/api/java/text/MessageFormat.html) on output, which
+may sometimes be undesirable, especially when loading markup files (such as Markdown) using `extRes`.
+
+You may suppress this behaviour by setting `raw` method in your annotation to `true`. e.g.
+
+```java
+interface Messages{
+  @En(extRes="file:///absolute/path/text.txt", raw=true)
+  String markdownText();
+}
+```
+
 <a name="wiki-c10n-using-bundles"/>
 Storing translations in resource bundles
 ----------------------------------------
