@@ -146,6 +146,28 @@ in the JavaDoc, as well as [this nice IDE bonus](#c10n-javadoc).
 
 *Note:* Locale search algorithm is the same as the one for [Java resource bundles][JavaResourceBundles].
 
+<a name="wiki-c10n-external-resources"/>
+Storing translated text in external resource (file)
+---------------------------------------------------
+*Since version 1.1*
+
+When you need to store a whole chunk of text, such as license file, in a locale-sensitive manner,
+you can tell C10N to load content from an external file, using the `extRes` method in your annotation:
+
+```java
+@C10NMessages
+public interface Messages{
+  //locale mapped external file resources (or http, etc) 
+  @En(extRes="file:///absolute/path/text.txt")
+  @Ja(extRes="file://../relative/path/text.txt")
+  String textFileContents();
+}
+```
+
+Each locale can specify a custom external resource to fetch translated contents from.
+
+Alternatively, you can use the `intRes` method, in the same manner to fetch text from files located on the classpath. For instance, `@En(intRes="com/example/text.txt")`.
+
 <a name="wiki-c10n-using-bundles"/>
 Storing translations in resource bundles
 ----------------------------------------
