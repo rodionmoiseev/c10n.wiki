@@ -38,6 +38,7 @@ Some planned features:
 * Additional c10n-interface extensions:
  * Advanced plurals handling
  * Aiding of localisation for exceptions
+ * Auto resolving of external resources ([#16](https://github.com/rodionmoiseev/c10n/issues/16))
 * Benchmarks and performance improvements: caching, etc.
 
  [LocaleAPI]: http://docs.oracle.com/javase/6/docs/api/java/util/Locale.html "Locale API JDK6"
