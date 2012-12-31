@@ -16,18 +16,21 @@ Features:
 1.1 Release
 -----------
 
-Features (DRAFT):
+Features:
 
 * [[Resource bundle support|overview#wiki-c10n-using-bundles]]
 * [[Tools for testing|tools]] (separate jar)
  * Checking for duplicates
  * Checking for missing/untranslated resources
-* Other new features:
+* New features:
  * [[Parameter filters and enum translation|parameter-filters]]
  * [[Reading messages from external files|overview#wiki-c10n-external-resources]]
  * [[Disabling message formatting|overview#wiki-c10n-disable-formatting]]
 * API improvements:
  * [[Specify locale at message proxy creation time|overview#wiki-c10n-changing-locale]]
+* Other:
+ * Better integration with Play 2.0 development environment ([#3](https://github.com/rodionmoiseev/c10n/issues/3))
+ * Annotations directly on delegates (especially useful in Scala) ([#10](https://github.com/rodionmoiseev/c10n/issues/10))
 
 Future Releases, ver 1.2+
 -----------------------
