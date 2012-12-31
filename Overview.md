@@ -171,6 +171,7 @@ Alternatively, you can use the `intRes` method, in the same manner to fetch text
 <a name="wiki-c10n-disable-formatting"/>
 Disabling Message Formatting
 ----------------------------
+*Since version 1.1*
 
 By default translated text is processed with [MessageFormat](http://docs.oracle.com/javase/6/docs/api/java/text/MessageFormat.html) on output, which
 may sometimes be undesirable, especially when loading markup files (such as Markdown) using `extRes`.
