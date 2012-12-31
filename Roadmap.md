@@ -25,7 +25,7 @@ Features (DRAFT):
  * Checking for missing/untranslated resources
 * Additional c10n-interface extensions:
  * [[Parameter filters and enum translation|parameter-filters]]
- * Reading messages from external files
+ * [[Reading messages from external files|overview#wiki-c10n-external-resources]]
 * Resource bundle support 
 
 Future Releases, ver 1.2+
