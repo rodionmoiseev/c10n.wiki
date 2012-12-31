@@ -25,6 +25,7 @@ Features (DRAFT):
 * Other new features:
  * [[Parameter filters and enum translation|parameter-filters]]
  * [[Reading messages from external files|overview#wiki-c10n-external-resources]]
+ * [[Disabling message formatting|overview#wiki-c10n-disable-formatting]]
 * API improvements:
  * [[Specify locale at message proxy creation time|overview#wiki-c10n-changing-locale]]
 
