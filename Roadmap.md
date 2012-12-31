@@ -20,7 +20,7 @@ Features (DRAFT):
 
 * API improvements
  * [[Specify locale at message proxy creation time|overview#wiki-c10n-changing-locale]]
-* Tools for testing (separate jar)
+* [[Tools for testing|tools]] (separate jar)
  * Checking for duplicates
  * Checking for missing/untranslated resources
 * Additional c10n-interface extensions:
