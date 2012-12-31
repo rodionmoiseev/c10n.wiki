@@ -1,8 +1,8 @@
-C10N Release Roadmap
-====================
+C10N Features by Release
+=====================
 
-First Release, ver 1.0 
-----------------------
+1.0 Release
+-----------
 
 Features:
 
