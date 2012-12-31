@@ -80,3 +80,16 @@ public static void main(){
   System.out.println(profile.iSpeak(Language.Russian));
 }
 ```
+
+Method Mapping Rules
+--------------------
+
+Enum values are mapped to c10n interface methods in the following order:
+
+1. Method name matches "<Enum class name>_<Enum value name>". e.g `language_russian()`
+2. Method name matches "<Enum value name>" e.g. `russian()`
+
+_Restrictions:_ 
+* Method mapping is case-insensitive.
+* Mapped methods cannot take any arguments. Methods with arguments will be excluded from mapping.
+* If mapping for one or more values is not found, a run-time exception will be thrown.
