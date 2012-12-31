@@ -362,6 +362,7 @@ Customising C10N behaviour
 
 Various parts the message translation process can be customised:
 
+<a name="wiki-c10n-changing-locale"/>
 ### Dynamically changing the locale
 -----------------------------------
 
