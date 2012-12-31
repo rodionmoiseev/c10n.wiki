@@ -15,7 +15,7 @@ Currently there are three jars for you to download:
 3. `c10n-tools` - Contains c10n inspection module primarily for unit testing (optional)
 
 ## Maven
---------
+
 Add the dependency and repository to your `pom.xml`.
 
 ```xml
@@ -60,7 +60,7 @@ And somewhere in `<repositories> ... </repositories>` add:
 ```
 
 ## Gradle
----------
+
 Add to your `build.gradle`.
 
 ```groovy
@@ -80,7 +80,7 @@ dependencies {
 ```
 
 ## SBT
-------
+
 Add the dependency and the resolver to your `Build.scala`.
 
 ```scala
@@ -99,7 +99,6 @@ Latest Development Snapshot
 Just grab the latest snapshot jar from [master/c10n-mvn-repo/snapshots/c10n/c10n-core/1.2-SNAPSHOT][1.2-SNAPSHOT-repo] folder, or use one of methods below.
 
 ## Maven
---------
 
 Add the dependency and repository to your `pom.xml`.
 
@@ -145,7 +144,6 @@ And somewhere in `<repositories> ... </repositories>` add:
 ```
 
 ## Gradle
----------
 
 Add to your `build.gradle`.
 
@@ -166,7 +164,7 @@ dependencies {
 ```
 
 ## SBT
-------
+
 Add the dependency and the resolver to your `Build.scala`.
 
 ```scala
