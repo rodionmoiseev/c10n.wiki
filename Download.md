@@ -14,7 +14,7 @@ Currently there are three jars for you to download:
 2. `c10n-ext-guice` - Contains Guice integration module (optional)
 3. `c10n-tools` - Contains c10n inspection module primarily for unit testing (optional)
 
-## Maven
+### Maven
 
 Add the dependency and repository to your `pom.xml`.
 
@@ -59,7 +59,7 @@ And somewhere in `<repositories> ... </repositories>` add:
 </repository>
 ```
 
-## Gradle
+### Gradle
 
 Add to your `build.gradle`.
 
@@ -79,7 +79,7 @@ dependencies {
 }
 ```
 
-## SBT
+### SBT
 
 Add the dependency and the resolver to your `Build.scala`.
 
@@ -98,7 +98,7 @@ Latest Development Snapshot
 
 Just grab the latest snapshot jar from [master/c10n-mvn-repo/snapshots/c10n/c10n-core/1.2-SNAPSHOT][1.2-SNAPSHOT-repo] folder, or use one of methods below.
 
-## Maven
+### Maven
 
 Add the dependency and repository to your `pom.xml`.
 
@@ -143,7 +143,7 @@ And somewhere in `<repositories> ... </repositories>` add:
 </repository>
 ```
 
-## Gradle
+### Gradle
 
 Add to your `build.gradle`.
 
@@ -163,7 +163,7 @@ dependencies {
 }
 ```
 
-## SBT
+### SBT
 
 Add the dependency and the resolver to your `Build.scala`.
 
