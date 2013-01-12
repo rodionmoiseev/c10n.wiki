@@ -3,6 +3,8 @@ Integrating C10N with Play Framework 2.0
 
 A example of integrating c10n with [Play Framework 2.0][playframework-hp] with support for dynamically changing locale.
 
+**Note** The example below will only work for Java projects.
+
 ## Step 1: Add c10n dependency to Build.scala
 
 ```scala
