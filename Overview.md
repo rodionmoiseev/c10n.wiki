@@ -411,7 +411,7 @@ Messages msg = C10N.get(Messages.class, Locale.RUSSIAN);
 2) Override the locale provider at configuration time.
 
 The default locale provider retrieves current locale using [`Locale#getDefault()`][LocaleGetDefault] method.
-You can change the locale by using the respective `Locale#setLocale(Locale)` method. This will
+You can change the locale by using the respective `Locale#setDefault(Locale)` method. This will
 have immediate effect.
 
 <a name="wiki-c10n-locale-provider"/>
