@@ -44,7 +44,7 @@ And somewhere in `<repositories> ... </repositories>` add:
 <repository>
   <id>c10n-releases</id>
   <name>C10N Releases</name>
-  <url>https://raw.github.com/rodionmoiseev/c10n/master/c10n-mvn-repo/releases</url>
+  <url>https://raw.githubusercontent.com/rodionmoiseev/c10n/master/c10n-mvn-repo/releases</url>
   <layout>default</layout>
   <releases>
     <enabled>true</enabled>
@@ -66,7 +66,7 @@ Add to your `build.gradle`.
 ```groovy
 repositories{
   maven{
-    url "https://raw.github.com/rodionmoiseev/c10n/master/c10n-mvn-repo/releases"
+    url "https://raw.githubusercontent.com/rodionmoiseev/c10n/master/c10n-mvn-repo/releases"
   }
 }
 
@@ -85,7 +85,7 @@ Add the dependency and the resolver to your `Build.scala`.
 
 ```scala
 "c10n" % "c10n-core" % "1.1" withSources()
-resolvers += "C10N" at "https://raw.github.com/rodionmoiseev/c10n/master/c10n-mvn-repo/releases/"
+resolvers += "C10N" at "https://raw.githubusercontent.com/rodionmoiseev/c10n/master/c10n-mvn-repo/releases/"
 ```
 
 Older Versions
@@ -128,7 +128,7 @@ And somewhere in `<repositories> ... </repositories>` add:
 <repository>
   <id>c10n-snapshots</id>
   <name>C10N Snapshots</name>
-  <url>https://raw.github.com/rodionmoiseev/c10n/master/c10n-mvn-repo/snapshots</url>
+  <url>https://raw.githubusercontent.com/rodionmoiseev/c10n/master/c10n-mvn-repo/snapshots</url>
   <layout>default</layout>
   <releases>
     <enabled>false</enabled>
@@ -150,7 +150,7 @@ Add to your `build.gradle`.
 ```groovy
 repositories{
   maven{
-    url "https://raw.github.com/rodionmoiseev/c10n/master/c10n-mvn-repo/snapshots"
+    url "https://raw.githubusercontent.com/rodionmoiseev/c10n/master/c10n-mvn-repo/snapshots"
   }
 }
 
@@ -169,7 +169,7 @@ Add the dependency and the resolver to your `Build.scala`.
 
 ```scala
 "c10n" % "c10n-core" % "1.2-SNAPSHOT" withSources()
-resolvers += "C10N" at "https://raw.github.com/rodionmoiseev/c10n/master/c10n-mvn-repo/snapshots/"
+resolvers += "C10N" at "https://raw.githubusercontent.com/rodionmoiseev/c10n/master/c10n-mvn-repo/snapshots/"
 ```
 
  [1.2-SNAPSHOT-repo]: https://github.com/rodionmoiseev/c10n/tree/master/c10n-mvn-repo/snapshots/c10n/c10n-core/1.2-SNAPSHOT "1.2-SNAPSHOT repository"
