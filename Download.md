@@ -144,7 +144,7 @@ dependencies {
 Add the dependency and the resolver to your `Build.scala`.
 
 ```scala
-"c10n" % "c10n-core" % "1.3-SNAPSHOT" withSources()
+"com.github.rodionmoiseev.c10n" % "c10n-core" % "1.3-SNAPSHOT" withSources()
 resolvers += "C10N" at "https://oss.sonatype.org/content/repositories/snapshots/"
 ```
 
