@@ -84,11 +84,4 @@ $ cd core
 $ gradle jar sourcesJar guiceJar guiceSourcesJar
 ```
 
-To update the maven repo (omit `uploadGuiceArchives` to skip updating `core-ext-guice.jar`):
-
-```
-$ cd core
-$ gradle uploadArchives uploadGuiceArchives
-```
-
  [gradle]: http://www.gradle.org/ "Gradle - Build automation tool"
