@@ -72,7 +72,7 @@ Version 1.1 can be found here: [master/c10n-mvn-repo/releases/c10n/c10n-core/1.1
 Latest Development Snapshot
 ---------------------------
 
-Just grab the latest snapshot jar from [master/c10n-mvn-repo/snapshots/c10n/c10n-core/1.3-SNAPSHOT][1.3-SNAPSHOT-repo] folder, or use one of methods below.
+Just grab the latest snapshot jar from the [snapshot repository][SNAPSHOT-repo], or use one of methods below.
 
 ### Maven
 
@@ -104,7 +104,7 @@ And somewhere in `<repositories> ... </repositories>` add:
 <repository>
   <id>c10n-snapshots</id>
   <name>C10N Snapshots</name>
-  <url>https://raw.githubusercontent.com/rodionmoiseev/c10n/master/c10n-mvn-repo/snapshots</url>
+  <url>https://oss.sonatype.org/content/repositories/snapshots/</url>
   <layout>default</layout>
   <releases>
     <enabled>false</enabled>
@@ -126,7 +126,7 @@ Add to your `build.gradle`.
 ```groovy
 repositories{
   maven{
-    url "https://raw.githubusercontent.com/rodionmoiseev/c10n/master/c10n-mvn-repo/snapshots"
+    url "https://oss.sonatype.org/content/repositories/snapshots"
   }
 }
 
@@ -145,8 +145,8 @@ Add the dependency and the resolver to your `Build.scala`.
 
 ```scala
 "c10n" % "c10n-core" % "1.3-SNAPSHOT" withSources()
-resolvers += "C10N" at "https://raw.githubusercontent.com/rodionmoiseev/c10n/master/c10n-mvn-repo/snapshots/"
+resolvers += "C10N" at "https://oss.sonatype.org/content/repositories/snapshots/"
 ```
 
- [1.3-SNAPSHOT-repo]: https://github.com/rodionmoiseev/c10n/tree/master/c10n-mvn-repo/snapshots/c10n/c10n-core/1.3-SNAPSHOT "1.3-SNAPSHOT repository"
+ [SNAPSHOT-repo]: https://oss.sonatype.org/content/groups/public/com/github/rodionmoiseev/c10n/c10n-core/ "SNAPSHOT repository"
  [1.1-repo]: https://github.com/rodionmoiseev/c10n/tree/master/c10n-mvn-repo/releases/c10n/c10n-core/1.1 "1.1 repository"
