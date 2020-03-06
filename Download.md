@@ -1,10 +1,10 @@
 Downloading C10N
 ================
 
-Latest Release Version: 1.2
+Latest Release Version: 1.3
 ----------------------------
 
-Please use the latest release version 1.2.
+Please use the latest release version 1.3.
 
 The latest version can be downloaded from [Maven](http://search.maven.org/#search%7Cga%7C1%7Ccom.github.rodionmoiseev.c10n).
 
@@ -22,19 +22,19 @@ Add the dependency and repository to your `pom.xml`.
 <dependency>
   <groupId>com.github.rodionmoiseev.c10n</groupId>
   <artifactId>c10n-core</artifactId>
-  <version>1.2</version>
+  <version>1.3</version>
 </dependency>
 <!-- optional Guice integration module -->
 <dependency>
   <groupId>com.github.rodionmoiseev.c10n</groupId>
   <artifactId>c10n-ext-guice</artifactId>
-  <version>1.2</version>
+  <version>1.3</version>
 </dependency>
 <!-- optional c10n tools module -->
 <dependency>
   <groupId>com.github.rodionmoiseev.c10n</groupId>
   <artifactId>c10n-tools</artifactId>
-  <version>1.2</version>
+  <version>1.3</version>
 </dependency>
 ```
 
@@ -48,11 +48,11 @@ repositories{
 }
 
 dependencies {
-  compile group: 'com.github.rodionmoiseev.c10n', name: 'c10n-core', version: '1.2'
+  compile group: 'com.github.rodionmoiseev.c10n', name: 'c10n-core', version: '1.3'
   //Optional Guice integration module
-  compile group: 'com.github.rodionmoiseev.c10n', name: 'c10n-ext-guice', version: '1.2'
+  compile group: 'com.github.rodionmoiseev.c10n', name: 'c10n-ext-guice', version: '1.3'
   //Optional c10n tools module
-  compile group: 'com.github.rodionmoiseev.c10n', name: 'c10n-tools', version: '1.2'
+  compile group: 'com.github.rodionmoiseev.c10n', name: 'c10n-tools', version: '1.3'
 }
 ```
 
@@ -61,7 +61,7 @@ dependencies {
 Add the dependency and the resolver to your `Build.scala`.
 
 ```scala
-"c10n" % "c10n-core" % "1.2" withSources()
+"c10n" % "c10n-core" % "1.3" withSources()
 ```
 
 Older Versions
@@ -82,19 +82,19 @@ Add the dependency and repository to your `pom.xml`.
 <dependency>
   <groupId>com.github.rodionmoiseev.c10n</groupId>
   <artifactId>c10n-core</artifactId>
-  <version>1.3-SNAPSHOT</version>
+  <version>1.4-SNAPSHOT</version>
 </dependency>
 <!-- optional Guice integration module -->
 <dependency>
   <groupId>com.github.rodionmoiseev.c10n</groupId>
   <artifactId>c10n-ext-guice</artifactId>
-  <version>1.3-SNAPSHOT</version>
+  <version>1.4-SNAPSHOT</version>
 </dependency>
 <!-- optional c10n tools module -->
 <dependency>
   <groupId>com.github.rodionmoiseev.c10n</groupId>
   <artifactId>c10n-tools</artifactId>
-  <version>1.3-SNAPSHOT</version>
+  <version>1.4-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -131,11 +131,11 @@ repositories{
 }
 
 dependencies {
-  compile group: 'com.github.rodionmoiseev.c10n', name: 'c10n-core', version: '1.3-SNAPSHOT'
+  compile group: 'com.github.rodionmoiseev.c10n', name: 'c10n-core', version: '1.4-SNAPSHOT'
   //Optional Guice integration module
-  compile group: 'com.github.rodionmoiseev.c10n', name: 'c10n-ext-guice', version: '1.3-SNAPSHOT'
+  compile group: 'com.github.rodionmoiseev.c10n', name: 'c10n-ext-guice', version: '1.4-SNAPSHOT'
   //Optional c10n tools module
-  compile group: 'com.github.rodionmoiseev.c10n', name: 'c10n-tools', version: '1.3-SNAPSHOT'
+  compile group: 'com.github.rodionmoiseev.c10n', name: 'c10n-tools', version: '1.4-SNAPSHOT'
 }
 ```
 
@@ -144,7 +144,7 @@ dependencies {
 Add the dependency and the resolver to your `Build.scala`.
 
 ```scala
-"com.github.rodionmoiseev.c10n" % "c10n-core" % "1.3-SNAPSHOT" withSources()
+"com.github.rodionmoiseev.c10n" % "c10n-core" % "1.4-SNAPSHOT" withSources()
 resolvers += "C10N" at "https://oss.sonatype.org/content/repositories/snapshots/"
 ```
 
