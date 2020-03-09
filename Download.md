@@ -67,7 +67,8 @@ Add the dependency and the resolver to your `Build.scala`.
 Older Versions
 --------------
 
-Version 1.1 can be found here: [master/c10n-mvn-repo/releases/c10n/c10n-core/1.1][1.1-repo]
+* Version 1.2 is available from Maven Central
+* Version 1.1 can only be found here: [master/c10n-mvn-repo/releases/c10n/c10n-core/1.1][1.1-repo]
 
 Latest Development Snapshot
 ---------------------------
