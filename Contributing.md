@@ -2,7 +2,7 @@
 
 ##  Configuring Development Environment
 
-Latest C10N development environment uses the following setup:
+Latest C10N development environment (v2.0-dev) uses the following setup:
 
 * IntelliJ Community Edition 2019.x or above (Ultimate Ed. should work too)
 * OpenJDK 11 (I personally use [Adopt Open JDK 11 - HotspotJVM](https://adoptopenjdk.net/?variant=openjdk11&jvmVariant=hotspot))
