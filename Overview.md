@@ -89,6 +89,7 @@ will give you a preview of the JavaDoc when you mouse-over the method calling co
 ![JavaDoc showcase](images/javadoc-showcase.png)
 
 <a name="wiki-c10n-configuring-annotations"/>
+
 ### Configuring C10N to use with annotations
 
 Each of the method annotations (such as `@En` and `@Ru`) are predefined to bind to a particular locale. 
@@ -397,6 +398,7 @@ Customising C10N behaviour
 Various parts the message translation process can be customised:
 
 <a name="wiki-c10n-changing-locale"/>
+
 ### Dynamically changing the locale
 
 There are two ways to tell C10N which locale to use:
@@ -436,6 +438,7 @@ Change in the locale returned by `getLocale()` method will have immediate effect
 any consequent calls to c10n interfaces will return messages bound to the new locale.
 
 <a name="wiki-c10n-modules"/>
+
 ### Modularising C10N Configuration
 
 C10N configuration can be split across several configuration classes (extending `C10NConfigBase`).
@@ -463,6 +466,7 @@ the class package hierarchy; configurations that are on the same hierarchy level
 alphabetically by class name (*TODO: detailed documentation*).
 
 <a name="wiki-c10n-locale-sensitive-conversion"/>
+
 ### Complex Locale-sensitive Conversion
 
 You can create complex locale-sensitive logic by binding different custom
@@ -530,6 +534,7 @@ interface Units{
 or instead of implementing `MetricUnits` class.
 
 <a name="wiki-c10n-guice-configuration"/>
+
 ### Injecting C10N interfaces with Guice
 
 If you are using [Guice][guice], c10n interfaces can be automatically injected for you via
