@@ -3,12 +3,10 @@ C10N Usage Overview
 
 With c10n, there are two ways to manage translated messages:
 
-1. Store all your translations in source code [using annotated interfaces](#c10n-using-annotations)
-2. Store translations in [Java resource bundles](#c10n-using-bundles), accesed via a special set of interfaces
+1. Store all your translations in source code [using annotated interfaces](#storing-translations-in-source-code)
+2. Store translations in [Java resource bundles](#storing-translations-in-resource-bundles), accessed via a special set of interfaces
 
 Unless you really need to use resource bundles, give the annotation-based approach a try. 
-
-<a name="wiki-c10n-using-annotations"/>
 
 Storing translations in source code
 -----------------------------------
@@ -193,7 +191,7 @@ interface Messages{
 }
 ```
 
-<a name="wiki-c10n-using-bundles"/>
+<a name="storing-translations-in-resource-bundles"/>
 
 Storing translations in resource bundles
 ----------------------------------------
