@@ -9,6 +9,7 @@ With c10n, there are two ways to manage translated messages:
 Unless you really need to use resource bundles, give the annotation-based approach a try. 
 
 <a name="wiki-c10n-using-annotations"/>
+
 Storing translations in source code
 -----------------------------------
 
@@ -83,6 +84,7 @@ using the text-based resource bundles you can still do so by using the resource 
 feature (link: *work-in-progress*).
 
 <a name="wiki-c10n-javadoc"/>
+
 *Tip:* Default C10N annotations will also appear in the JavaDoc. Most IDEs (e.g. Eclipse, IntelliJ IDEA, etc.)
 will give you a preview of the JavaDoc when you mouse-over the method calling code:
 
@@ -107,6 +109,7 @@ public static void main(String[] args){
 ```
 
 <a name="wiki-c10n-configuring-annotations-custom"/>
+
 You can additionally bind your own annotations:
 
 ```java
@@ -148,8 +151,10 @@ in the JavaDoc, as well as [this nice IDE bonus](#c10n-javadoc).
 *Note:* Locale search algorithm is the same as the one for [Java resource bundles][JavaResourceBundles].
 
 <a name="wiki-c10n-external-resources"/>
+
 Storing translated text in external resource (file)
 ---------------------------------------------------
+
 *Since version 1.1*
 
 When you need to store a whole chunk of text, such as license file, in a locale-sensitive manner,
@@ -170,8 +175,10 @@ Each locale can specify a custom external resource to fetch translated contents 
 Alternatively, you can use the `intRes` method, in the same manner to fetch text from files located on the classpath. For instance, `@En(intRes="com/example/text.txt")`.
 
 <a name="wiki-c10n-disable-formatting"/>
+
 Disabling Message Formatting
 ----------------------------
+
 *Since version 1.1*
 
 By default translated text is processed with [MessageFormat](http://docs.oracle.com/javase/6/docs/api/java/text/MessageFormat.html) on output, which
@@ -187,6 +194,7 @@ interface Messages{
 ```
 
 <a name="wiki-c10n-using-bundles"/>
+
 Storing translations in resource bundles
 ----------------------------------------
 
@@ -417,6 +425,7 @@ You can change the locale by using the respective `Locale#setDefault(Locale)` me
 have immediate effect.
 
 <a name="wiki-c10n-locale-provider"/>
+
 Alternatively you can inject a custom locale provision logic, by implementing the `LocaleProvider`
 interface and configuring it as follows:
 
